@@ -302,11 +302,10 @@ ul{margin:0;padding:0}
 .skill-list li::before{content:"";width:7px;height:7px;border:1.5px solid var(--accent);transform:rotate(45deg);flex:none;transition:background .25s}
 .skill-list li:hover::before{background:var(--accent)}
 .tools{display:grid;gap:14px}
-.tools .grp{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px dashed var(--line)}
-.tools .grp:last-child{padding-bottom:0;border-bottom:0}
-.tools .grp .mono{font-size:10.5px;line-height:1.3}
-.tools .grp div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.tools .grp span{font-size:13px;padding:5px 9.5px;border-radius:8px;background:var(--paper-2);border:1px solid var(--line);font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),border-color .25s}
+.tools .grp{display:grid;grid-template-columns:114px 1fr;gap:8px;align-items:center}
+.tools .grp .mono{font-size:10.5px;line-height:1.3;background:none;border:0;padding:0;border-radius:0}
+.tools .grp div{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tools .grp div span{font-family:var(--f-body);font-size:12.5px;padding:5px 8.5px;border-radius:8px;background:var(--paper-2);border:1px solid var(--line);font-weight:500;white-space:nowrap;transition:transform .3s var(--ease),border-color .25s}
 .tools .grp span:hover{transform:translateY(-2px);border-color:var(--accent)}
 .range{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
 .range div{padding:20px;border-left:1px solid var(--line);min-width:0}
@@ -1187,7 +1186,7 @@ if(HAS_G&&typeof ScrollTrigger!=='undefined'){
   gsap.fromTo('#monoBig',{yPercent:20,rotate:-6},{yPercent:-20,rotate:4,ease:'none',scrollTrigger:{trigger:'#face',start:'top bottom',end:'bottom top',scrub:true}});
   /* skills chips stagger */
   gsap.from('.skill-list li',{x:-16,opacity:0,duration:.6,stagger:.04,ease:'power3.out',scrollTrigger:{trigger:'.skill-list',start:'top 85%'}});
-  gsap.from('.tools .grp span:not(.mono)',{y:14,opacity:0,duration:.5,stagger:.02,ease:'power3.out',scrollTrigger:{trigger:'.tools',start:'top 85%'}});
+  gsap.from('.tools .grp span:not(.mono)',{opacity:0,duration:.5,stagger:.02,ease:'power3.out',scrollTrigger:{trigger:'.tools',start:'top 85%'}});
 }else{
   /* without GSAP: CSS marquee */
   const track=document.getElementById('marquee');if(!RM){let xm=0;(function f(){const w=track.scrollWidth/2;xm-=.6;if(-xm>=w)xm+=w;track.style.transform=`translateX(${xm}px)`;requestAnimationFrame(f)})();}
